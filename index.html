@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldPass | Premium Password Strength & Security Analyzer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Decor Elements -->
+    <div class="glow-bg bg-glow-1"></div>
+    <div class="glow-bg bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 11C13.1046 11 14 10.1046 14 9C14 7.89543 13.1046 7 12 7C10.8954 7 10 7.89543 10 9C10 10.1046 10.8954 11 12 11Z" fill="url(#logo-grad)"/>
+                    <path d="M12 13V17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8b5cf6" />
+                            <stop offset="1" stop-color="#3b82f6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1 class="logo-text">ShieldPass</h1>
+            </div>
+            <p class="tagline">Enterprise-grade cryptographic password assessment and generator</p>
+            <div class="theme-toggle-container">
+                <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Checker -->
+            <section class="card checker-card">
+                <div class="card-header">
+                    <h2>Strength Analyzer</h2>
+                    <span class="card-subtitle">Analyze password complexity in real-time</span>
+                </div>
+                
+                <div class="input-section">
+                    <label for="passwordInput" class="input-label">Enter Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passwordInput" placeholder="Enter a password to test..." autocomplete="off" spellcheck="false">
+                        <button id="toggleVisibility" class="input-icon-btn" aria-label="Toggle password visibility" title="Show password">
+                            <svg class="eye-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-on-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                        <button id="clearInput" class="input-icon-btn hidden" aria-label="Clear input" title="Clear">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Strength Progress Gauge -->
+                <div class="gauge-container">
+                    <div class="gauge-bar-wrapper">
+                        <div class="gauge-segment" id="seg-1"></div>
+                        <div class="gauge-segment" id="seg-2"></div>
+                        <div class="gauge-segment" id="seg-3"></div>
+                        <div class="gauge-segment" id="seg-4"></div>
+                        <div class="gauge-segment" id="seg-5"></div>
+                    </div>
+                    <div class="gauge-verdict-row">
+                        <span class="verdict-label">Strength: <strong id="strengthVerdict">Empty</strong></span>
+                        <span class="score-percent" id="strengthPercentage">0%</span>
+                    </div>
+                    <p class="verdict-tip" id="verdictTip">Enter a password to receive custom cryptographic feedback.</p>
+                </div>
+
+                <!-- Checklist Criteria -->
+                <div class="checklist-section">
+                    <h3>Complexity Checklist</h3>
+                    <ul class="checklist" id="checklist">
+                        <li class="checklist-item" id="crit-length">
+                            <div class="status-indicator"></div>
+                            <span>At least 12 characters <small class="crit-desc">(Ideal for modern security)</small></span>
+                        </li>
+                        <li class="checklist-item" id="crit-lower">
+                            <div class="status-indicator"></div>
+                            <span>Lowercase letters <small class="crit-desc">(a-z)</small></span>
+                        </li>
+                        <li class="checklist-item" id="crit-upper">
+                            <div class="status-indicator"></div>
+                            <span>Uppercase letters <small class="crit-desc">(A-Z)</small></span>
+                        </li>
+                        <li class="checklist-item" id="crit-number">
+                            <div class="status-indicator"></div>
+                            <span>Numbers <small class="crit-desc">(0-9)</small></span>
+                        </li>
+                        <li class="checklist-item" id="crit-symbol">
+                            <div class="status-indicator"></div>
+                            <span>Special characters <small class="crit-desc">(!@#$%^&*...)</small></span>
+                        </li>
+                        <li class="checklist-item pass" id="crit-common">
+                            <div class="status-indicator"></div>
+                            <span>Not a common password <small class="crit-desc">(Checks standard blacklists)</small></span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Right Panel: Security Insights & Generator -->
+            <div class="right-panel-column">
+                
+                <!-- Insights Card -->
+                <section class="card insights-card">
+                    <div class="card-header">
+                        <h2>Cryptographic Insights</h2>
+                        <span class="card-subtitle">In-depth mathematical entropy & leak analysis</span>
+                    </div>
+
+                    <div class="insights-grid">
+                        <!-- Entropy Column -->
+                        <div class="insight-box">
+                            <div class="insight-title">
+                                <svg class="insight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="4" y1="9" x2="20" y2="9"></line>
+                                    <line x1="4" y1="15" x2="20" y2="15"></line>
+                                    <line x1="10" y1="3" x2="8" y2="21"></line>
+                                    <line x1="16" y1="3" x2="14" y2="21"></line>
+                                </svg>
+                                <span>Shannon Entropy</span>
+                            </div>
+                            <div class="insight-value"><span id="entropyValue">0</span> <span class="unit">bits</span></div>
+                            <div class="insight-footer" id="entropyLevel">N/A</div>
+                        </div>
+
+                        <!-- HIBP Breach Checker -->
+                        <div class="insight-box" id="breachBox">
+                            <div class="insight-title">
+                                <svg class="insight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                <span>Breach Status</span>
+                            </div>
+                            <div class="insight-value text-normal" id="breachStatus">Idle</div>
+                            <div class="insight-footer" id="breachFeedback">Type to test security breaches</div>
+                        </div>
+                    </div>
+
+                    <!-- Cracking time estimation -->
+                    <div class="crack-time-section">
+                        <h3>Estimated Brute-Force Cracking Time</h3>
+                        <div class="crack-grid">
+                            <div class="crack-row">
+                                <div class="device-info">
+                                    <span class="device-name">Consumer GPU</span>
+                                    <span class="device-speed">10B guesses/sec</span>
+                                </div>
+                                <span class="crack-duration" id="timeConsumer">Instant</span>
+                            </div>
+                            <div class="crack-row">
+                                <div class="device-info">
+                                    <span class="device-name">Distributed Botnet</span>
+                                    <span class="device-speed">10T guesses/sec</span>
+                                </div>
+                                <span class="crack-duration" id="timeBotnet">Instant</span>
+                            </div>
+                            <div class="crack-row">
+                                <div class="device-info">
+                                    <span class="device-name">Government Supercomputer</span>
+                                    <span class="device-speed">100,000T guesses/sec</span>
+                                </div>
+                                <span class="crack-duration" id="timeSupercomputer">Instant</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Generator Card -->
+                <section class="card generator-card">
+                    <div class="card-header">
+                        <h2>Secure Generator</h2>
+                        <span class="card-subtitle">Generate custom passwords cryptographically</span>
+                    </div>
+
+                    <!-- Mode Selectors -->
+                    <div class="generator-mode-selectors">
+                        <button id="modePassword" class="mode-btn active">Random Password</button>
+                        <button id="modePassphrase" class="mode-btn">Memorable Passphrase</button>
+                    </div>
+
+                    <div class="generator-workspace">
+                        <!-- Generated Output -->
+                        <div class="generated-output-container">
+                            <div id="generatedOutput" class="generated-text">Click Generate</div>
+                            <div class="output-actions">
+                                <button id="regenBtn" class="output-action-btn" title="Regenerate" aria-label="Regenerate password">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <polyline points="1 20 1 14 7 14"></polyline>
+                                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                    </svg>
+                                </button>
+                                <button id="copyBtn" class="output-action-btn" title="Copy to clipboard" aria-label="Copy password to clipboard">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Length Control -->
+                        <div class="gen-control-group">
+                            <div class="control-label-row">
+                                <span class="control-label" id="lengthLabel">Length: 16 characters</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" id="lengthRange" min="8" max="64" value="16" class="range-slider">
+                            </div>
+                        </div>
+
+                        <!-- Password Options (Dynamic depending on Mode) -->
+                        <div id="passwordOptions" class="gen-options-grid">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="genUpper" checked>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Uppercase (A-Z)</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="genLower" checked>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Lowercase (a-z)</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="genNumber" checked>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Numbers (0-9)</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="genSymbol" checked>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Symbols (!@#$...)</span>
+                            </label>
+                        </div>
+
+                        <!-- Passphrase Options (Hidden by default) -->
+                        <div id="passphraseOptions" class="gen-options-grid hidden">
+                            <div class="select-container">
+                                <label for="phraseSeparator" class="select-label">Separator</label>
+                                <select id="phraseSeparator" class="custom-select">
+                                    <option value="-">Hyphen (-)</option>
+                                    <option value=".">Period (.)</option>
+                                    <option value="_">Underscore (_)</option>
+                                    <option value=" ">Space ( )</option>
+                                    <option value="">None</option>
+                                </select>
+                            </div>
+                            <label class="checkbox-container select-align">
+                                <input type="checkbox" id="genCapitalize">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Capitalize words</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Made with security in mind. This analyzer performs calculations locally in your browser. Passwords are never sent over the network, and API breach checks are secured via SHA-1 k-Anonymity.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
